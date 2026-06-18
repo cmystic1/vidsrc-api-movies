@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Player</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+        }
+
+        .player-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        iframe {
+            width: 90%;
+            height: 90%;
+            border: solid 3px #a200ff;
+            border-radius: 5px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="player-container">
+        <iframe id="player" allowfullscreen loading="lazy">
+        </iframe>
+    </div>
+
+
+    <script>
+        const iframe = document.getElementById("player");
+
+        let season = 1;
+        let episode = 1;
+
+        const hash = window.location.hash.replace("#", "");
+        if (hash.includes("-")) {
+            const parts = hash.split("-");
+            season = Number(parts[0]) || 1;
+            episode = Number(parts[1]) || 1;
+        }
+
+        function load() {
+            iframe.src =
+                `https://vidsrc-embed.ru/embed/tv?imdb=tt22091076&season=${season}&episode=${episode}&ds_lang=en`;
+            window.location.hash = `${season}-${episode}`;
+        }
+
+        load();
+    </script>
+
+</body>
+
+</html>
+
+<!-- https://vidsrc-embed.ru/embed/movie/tt0848537 -->
+<!-- https://vidsrc-embed.ru/embed/tv?imdb=tt220910767 -->
